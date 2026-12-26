@@ -20,7 +20,7 @@ fi
 export PVM_DIR
 
 # PVM version
-_PVM_VERSION="0.2.0"
+_PVM_VERSION="0.3.0"
 
 # Base URL for Pike downloads
 _PVM_PIKE_DOWNLOAD_URL="https://pike.lysator.liu.se/pub/pike/all"

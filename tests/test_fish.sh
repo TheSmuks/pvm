@@ -59,7 +59,7 @@ test_output_contains() {
 	local output="$2"
 	local pattern="$3"
 
-	if echo "$output" | grep -qF "$pattern"; then
+	if grep -qF -- "$pattern" <<< "$output"; then
 		echo "PASS: $name"
 		passed=$((passed + 1))
 	else
@@ -76,7 +76,7 @@ test_output_not_contains() {
 	local output="$2"
 	local pattern="$3"
 
-	if ! echo "$output" | grep -qF "$pattern"; then
+	if ! grep -qF -- "$pattern" <<< "$output"; then
 		echo "PASS: $name"
 		passed=$((passed + 1))
 	else
