@@ -98,3 +98,17 @@ test_version_compare_greater
 test_version_compare_lesser
 test_version_compare_different_major
 test_version_major_minor
+
+# The version pvm reports was left at 0.2.0 in v0.2.1 and v0.2.2.
+test_reported_version_is_newest_in_changelog() {
+	local result released
+	result="$(pvm --version)"
+	released="$(sed -n 's/^## \[\([0-9][0-9.]*\)\].*/\1/p' "${SCRIPT_DIR}/../CHANGELOG.md" | head -n 1)"
+	run_test
+	if [ -n "$released" ] && [ "$result" = "pvm v$released" ]; then
+		pass
+	else
+		fail "pvm --version should be 'pvm v$released', got '$result'"
+	fi
+}
+test_reported_version_is_newest_in_changelog
